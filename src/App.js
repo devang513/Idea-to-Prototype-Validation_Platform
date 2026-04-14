@@ -426,7 +426,9 @@ export default function App() {
           mentors: idea.mentors || 0,
           trends: idea.trends || [40,45,50,55,60,65,idea.score || 75],
           submitted: idea.submitted || "Today",
-          tags: idea.tags || [idea.category]
+          tags: idea.tags || [idea.category || "General"],
+          swot: idea.swot || { s: ["Clear potential"], w: ["Early stage"], o: ["Market growth"], t: ["Competition"] },
+          suggestions: idea.suggestions || ["Gather user feedback", "Develop a prototype"]
         }));
         setIdeas(enrichedIdeas);
       })
@@ -458,6 +460,7 @@ export default function App() {
           market: raw.market || 72,
           innovation: raw.innovation || 68,
           swot: raw.swot || {s:["Novel approach"],w:["Early stage"],o:["Growing market"],t:["Competition"]},
+          suggestions: raw.suggestions || ["Gather user feedback", "Develop a prototype"],
           author: user ? user.name : "Anonymous"
         }),
       });

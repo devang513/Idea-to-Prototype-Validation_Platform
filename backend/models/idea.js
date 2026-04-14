@@ -10,6 +10,7 @@ const ideaSchema = new mongoose.Schema({
   market: Number,
   innovation: Number,
   swot: Object,
+  suggestions: [String],
   author: String,
   createdAt: { type: Date, default: Date.now }
 });
