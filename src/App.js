@@ -153,12 +153,26 @@ function SubmitModal({ onClose, onSubmit }) {
 
   if (result) return (
     <div style={{maxHeight:"80vh",overflowY:"auto",padding:"0 2px"}}>
-      <div style={{textAlign:"center",marginBottom:24}}>
-        <div style={{fontSize:13,color:"#a78bfa",fontWeight:700,letterSpacing:2,marginBottom:6}}>✨ AI VALIDATION COMPLETE</div>
+      <div style={{textAlign:"center",marginBottom:24,position:'relative'}}>
+        <div style={{
+          display:'inline-block',
+          padding:'4px 12px',
+          borderRadius:99,
+          background: result.status==='VALID' ? 'rgba(16,185,129,0.15)' : result.status==='WEAK' ? 'rgba(245,158,11,0.15)' : 'rgba(239,68,68,0.15)',
+          color: result.status==='VALID' ? '#10b981' : result.status==='WEAK' ? '#f59e0b' : '#ef4444',
+          border: `1px solid ${result.status==='VALID' ? 'rgba(16,185,129,0.3)' : result.status==='WEAK' ? 'rgba(245,158,11,0.3)' : 'rgba(239,68,68,0.3)'}`,
+          fontSize:11,
+          fontWeight:800,
+          marginBottom:10,
+          letterSpacing:1
+        }}>
+          {result.status} IDEA
+        </div>
         <div style={{fontSize:22,fontWeight:800,color:"white"}}>{form.title || "Your Idea"}</div>
+        <div style={{fontSize:12,color:"#9ca3af",marginTop:8,fontStyle:'italic'}}>"{result.reason}"</div>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12,marginBottom:20}}>
-        {[{l:"Overall Score",v:result.score,c:"#6366f1"},{l:"Feasibility",v:result.feasibility,c:"#10b981"},{l:"Market Fit",v:result.market,c:"#f59e0b"}].map(m=>(
+        {[{l:"Overall Score",v:result.score,c:result.score>70?"#10b981":result.score>40?"#f59e0b":"#ef4444"},{l:"Feasibility",v:result.feasibility,c:"#10b981"},{l:"Market Fit",v:result.market,c:"#f59e0b"}].map(m=>(
           <div key={m.l} style={{background:"rgba(255,255,255,0.05)",borderRadius:16,padding:"16px 10px",textAlign:"center",border:"1px solid rgba(255,255,255,0.08)"}}>
             <ScoreRing score={m.v} size={60} color={m.c}/>
             <div style={{fontSize:11,color:"#9ca3af",marginTop:6}}>{m.l}</div>
@@ -187,7 +201,11 @@ function SubmitModal({ onClose, onSubmit }) {
       </div>
       <div style={{display:"flex",gap:10}}>
         <button onClick={onClose} style={{flex:1,background:"rgba(255,255,255,0.06)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:12,padding:"12px",color:"#9ca3af",fontWeight:600,fontSize:14,cursor:"pointer"}}>Close</button>
-        <button onClick={()=>{onSubmit({...form,score:result.score,...result}); onClose();}} style={{flex:2,background:"linear-gradient(135deg,#6366f1,#8b5cf6)",border:"none",borderRadius:12,padding:"12px",color:"white",fontWeight:700,fontSize:14,cursor:"pointer"}}>🚀 Submit to Platform</button>
+        {result.status !== 'INVALID' ? (
+          <button onClick={()=>{onSubmit({...form,score:result.score,...result}); onClose();}} style={{flex:2,background:"linear-gradient(135deg,#6366f1,#8b5cf6)",border:"none",borderRadius:12,padding:"12px",color:"white",fontWeight:700,fontSize:14,cursor:"pointer"}}>🚀 Submit to Platform</button>
+        ) : (
+          <button disabled style={{flex:2,background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:12,padding:"12px",color:"#6b7280",fontWeight:700,fontSize:14,cursor:"not-allowed"}}>Rejection (Spam/Invalid)</button>
+        )}
       </div>
     </div>
   );
